@@ -355,3 +355,4 @@ section + section{border-top:1px solid var(--ligne)}
 .legal .maj{font-size:.85rem;opacity:.75;margin-top:36px}
 mark.todo{background:#F3D27A;color:var(--noir-cacao);padding:1px 5px}
 .footer-bottom a{color:inherit;text-decoration:underline}
+@media (min-width:861px){.hero-panel .hero-photo{flex:1;aspect-ratio:auto;min-height:260px}}
