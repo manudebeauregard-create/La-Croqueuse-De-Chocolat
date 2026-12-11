@@ -136,10 +136,10 @@
   <div class="wrap">
     <div class="section-head">
       <p class="section-tag">Abonnement</p>
-      <h2>Livraison et cadeau</h2>
-      <p>Une fois votre paiement effectué, indiquez-moi ici l'adresse de livraison et, si c'est un cadeau, le nom du bénéficiaire.</p>
+      <h2>S'abonner</h2>
+      <p>Indiquez la livraison et la durée choisie, puis vous serez redirigé vers le paiement sécurisé.</p>
     </div>
-    <form class="contact-form" name="abonnement-parcours" method="POST" action="/merci.html" data-netlify="true" netlify-honeypot="bot-field">
+    <form class="contact-form" id="form-abo" name="abonnement-parcours" method="POST" action="/merci.html" data-netlify="true" netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value="abonnement-parcours">
       <p style="display:none"><label>Ne pas remplir : <input name="bot-field"></label></p>
       <div>
@@ -152,14 +152,14 @@
       </div>
       <div>
         <label for="adresse">Adresse de livraison (celle de la personne qui reçoit les tablettes)</label>
-        <input type="text" id="adresse" name="adresse">
+        <input type="text" id="adresse" name="adresse" required>
       </div>
       <div>
         <label for="parcours">Durée souhaitée</label>
         <select id="parcours" name="duree">
-          <option>1 an — 139€ TTC</option>
-          <option>2 ans — 270€ TTC (135€ / an)</option>
-          <option>3 ans — 390€ TTC (130€ / an)</option>
+          <option value="https://buy.stripe.com/aFa28rgAO5Jg3Hb9bMeUU00">1 an — 139€ TTC</option>
+          <option value="https://buy.stripe.com/aFa4gz98mdbI6Tn5ZAeUU01">2 ans — 270€ TTC (135€ / an)</option>
+          <option value="https://buy.stripe.com/3cI7sLckyfjQ2D71JkeUU02">3 ans — 390€ TTC (130€ / an)</option>
         </select>
       </div>
       <div>
@@ -177,9 +177,9 @@
         <label for="premier-envoi">Date souhaitée du 1er envoi (facultatif)</label>
         <input type="date" id="premier-envoi" name="premier-envoi">
       </div>
-      <button type="submit" class="btn btn-primary" style="justify-self:start">Envoyer mes informations</button>
+      <button type="submit" class="btn btn-primary" style="justify-self:start">Continuer vers le paiement</button>
     </form>
-    <p style="margin-top:20px;font-size:.85rem;color:var(--brun-cacao)">Pour vous abonner, choisissez votre durée plus haut sur la page et réglez en ligne. Ce formulaire sert uniquement à m'indiquer l'adresse de livraison et, si besoin, le destinataire du cadeau.</p>
+    <p style="margin-top:20px;font-size:.85rem;color:var(--brun-cacao)">Paiement sécurisé par Stripe. Vos informations de livraison me sont transmises avant le paiement.</p>
   </div>
 </section>
 
@@ -223,5 +223,20 @@
 </footer>
 
 <script src="main.js?v=9"></script>
+<script>
+(function(){
+  var f=document.getElementById('form-abo'); if(!f) return;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var url=f.querySelector('#parcours').value;
+    var go=function(){window.location.href=url;};
+    var t=setTimeout(go,4000);
+    try{
+      fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+        .then(function(){clearTimeout(t);go();}).catch(function(){clearTimeout(t);go();});
+    }catch(err){clearTimeout(t);go();}
+  });
+})();
+</script>
 </body>
 </html>
